@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthReady — Master Your Money</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --paper: #faf9f6;
+    --cream: #f2efe8;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --muted: #6b6760;
+    --border: #e0ddd6;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--paper);
+    border: none; padding: 0.5rem 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #2a2d38; }
+
+  /* HERO */
+  .hero {
+    min-height: 88vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    max-width: 1200px; margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-light);
+    padding: 0.3rem 0.9rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 700; line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted);
+    max-width: 420px; margin-bottom: 2.5rem;
+    font-weight: 300; line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--paper);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: #2a2d38; transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--ink); font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+  }
+  .btn-secondary::after { content: '→'; transition: transform 0.2s; }
+  .btn-secondary:hover::after { transform: translateX(4px); }
+
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    position: relative;
+  }
+  .mini-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.25rem;
+    transition: transform 0.2s;
+  }
+  .mini-card:hover { transform: translateY(-3px); }
+  .mini-card:nth-child(1) { grid-column: 1 / 3; }
+  .mini-card .mc-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.4rem; }
+  .mini-card .mc-val { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--ink); }
+  .mini-card .mc-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+  .mini-card .mc-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .mini-card .mc-title { font-size: 0.875rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .badge-green { display: inline-block; background: #e8f5e9; color: #2e7d32; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 20px; font-weight: 500; }
+  .badge-gold { display: inline-block; background: #fdf3dc; color: #8a6200; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 20px; font-weight: 500; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+  }
+  .trust-item { font-size: 0.85rem; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 0.5rem; }
+  .trust-item span { font-size: 1rem; }
+
+  /* SECTION */
+  section { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; line-height: 1.2;
+    letter-spacing: -0.02em; margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 520px; font-weight: 300; margin-bottom: 3rem; }
+
+  /* PRODUCTS GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+  .product-cover {
+    height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+  }
+  .product-cover.c1 { background: #f0ebe0; }
+  .product-cover.c2 { background: #e8f0f5; }
+  .product-cover.c3 { background: #f0f5e8; }
+  .product-cover.c4 { background: #f5ece8; }
+  .product-cover.c5 { background: #ede8f5; }
+  .product-body { padding: 1.25rem; }
+  .product-body h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .product-body p { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.5; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; }
+  .buy-btn {
+    background: var(--ink); color: var(--paper);
+    border: none; padding: 0.4rem 0.9rem;
+    border-radius: 4px; font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .buy-btn:hover { background: #2a2d38; }
+
+  /* BUNDLE */
+  .bundle-section { background: var(--ink); border-radius: 16px; padding: 3.5rem; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; margin-top: 1.5rem; }
+  .bundle-section h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--paper); line-height: 1.2; margin-bottom: 1rem; }
+  .bundle-section h2 em { color: var(--gold); font-style: italic; }
+  .bundle-section p { color: #a0a0a0; font-size: 0.95rem; font-weight: 300; margin-bottom: 1.75rem; }
+  .bundle-includes { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 2rem; }
+  .bundle-item { display: flex; align-items: center; gap: 0.6rem; color: #d0d0d0; font-size: 0.875rem; }
+  .bundle-item::before { content: '✓'; color: var(--gold); font-weight: 700; }
+  .bundle-price-block { text-align: center; }
+  .bundle-was { font-size: 0.85rem; color: #666; text-decoration: line-through; margin-bottom: 0.25rem; }
+  .bundle-now { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 0.5rem; }
+  .bundle-save { font-size: 0.8rem; color: #a0a0a0; margin-bottom: 1.5rem; }
+  .btn-gold {
+    background: var(--gold); color: var(--ink);
+    padding: 0.9rem 2rem; border-radius: 4px;
+    font-size: 0.95rem; font-weight: 700;
+    border: none; cursor: pointer; width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-gold:hover { background: #b8963e; transform: translateY(-1px); }
+
+  /* HOW IT WORKS */
+  .how-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem; }
+  .how-item { }
+  .how-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--border); line-height: 1; margin-bottom: 0.75rem; }
+  .how-item h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .how-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .testi-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.5rem;
+  }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .testi-text { font-size: 0.9rem; color: var(--ink); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; color: var(--white); flex-shrink: 0; }
+  .testi-name { font-size: 0.85rem; font-weight: 500; }
+  .testi-loc { font-size: 0.75rem; color: var(--muted); }
+
+  /* BLOG */
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+  .blog-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+    transition: transform 0.2s; cursor: pointer;
+  }
+  .blog-card:hover { transform: translateY(-3px); }
+  .blog-img { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+  .blog-img.b1 { background: #fdf6e3; }
+  .blog-img.b2 { background: #e8f4fd; }
+  .blog-img.b3 { background: #f0fdf4; }
+  .blog-body { padding: 1.25rem; }
+  .blog-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 500; margin-bottom: 0.5rem; }
+  .blog-body h3 { font-size: 0.95rem; font-weight: 500; line-height: 1.4; margin-bottom: 0.5rem; }
+  .blog-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  /* EMAIL SIGNUP */
+  .email-section {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 16px; padding: 3.5rem; text-align: center;
+  }
+  .email-section h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .email-section p { color: var(--muted); margin-bottom: 2rem; font-weight: 300; }
+  .email-form { display: flex; gap: 0.75rem; max-width: 440px; margin: 0 auto; }
+  .email-form input {
+    flex: 1; padding: 0.75rem 1rem;
+    border: 1px solid var(--border); border-radius: 4px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    background: var(--white); color: var(--ink);
+    outline: none;
+  }
+  .email-form input:focus { border-color: var(--gold); }
+  .email-form button {
+    background: var(--ink); color: var(--paper);
+    border: none; padding: 0.75rem 1.5rem; border-radius: 4px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .email-form button:hover { background: #2a2d38; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: #a0a0a0;
+    padding: 3rem 2rem;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--paper); margin-bottom: 0.75rem; }
+  .footer-logo span { color: var(--gold); }
+  .footer-desc { font-size: 0.85rem; line-height: 1.7; color: #777; }
+  .footer-col h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--paper); font-weight: 500; margin-bottom: 1rem; }
+  .footer-col a { display: block; font-size: 0.85rem; color: #777; text-decoration: none; margin-bottom: 0.5rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--paper); }
+  .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid #222; font-size: 0.8rem; color: #555; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* SOCIAL BAR */
+  .social-bar { display: flex; gap: 1rem; margin-top: 1.25rem; }
+  .social-pill {
+    background: #1a1a1a; color: #999;
+    padding: 0.4rem 0.9rem; border-radius: 20px;
+    font-size: 0.78rem; text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+  }
+  .social-pill:hover { background: #2a2a2a; color: var(--paper); }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 3rem 1.25rem; }
+    .hero-visual { display: none; }
+    .bundle-section { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.25rem; }
+    .email-form { flex-direction: column; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.6s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Wealth<span>Ready</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#products" class="nav-cta">Shop now</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Trusted by 2,400+ customers in USA, UK & Canada</div>
+    <h1>Take control of your <em>money.</em> Finally.</h1>
+    <p class="hero-sub">Beautifully designed, AI-powered finance templates that help you budget smarter, crush debt, and build real wealth — starting today.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop all products</a>
+      <a href="#bundle" class="btn-secondary">See the bundle</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="mini-card">
+      <div class="mc-label">Monthly savings progress</div>
+      <div class="mc-val">$1,247</div>
+      <div class="mc-sub">saved this month <span class="badge-green">+18% vs last month</span></div>
+    </div>
+    <div class="mini-card">
+      <div class="mc-icon">📊</div>
+      <div class="mc-title">Budget planner</div>
+      <div class="mc-sub" style="font-size:0.75rem;">50/30/20 rule ready</div>
+    </div>
+    <div class="mini-card">
+      <div class="mc-icon">💳</div>
+      <div class="mc-title">Debt tracker</div>
+      <div class="mc-sub" style="font-size:0.75rem;"><span class="badge-gold">Debt-free in 14 mo</span></div>
+    </div>
+    <div class="mini-card" style="grid-column: 1/3;">
+      <div class="mc-label">Net worth over time</div>
+      <div style="display:flex; gap:4px; align-items:flex-end; margin-top:0.5rem;">
+        <div style="height:30px; width:20px; background:#e0ddd6; border-radius:2px;"></div>
+        <div style="height:42px; width:20px; background:#c9a84c55; border-radius:2px;"></div>
+        <div style="height:52px; width:20px; background:#c9a84c88; border-radius:2px;"></div>
+        <div style="height:68px; width:20px; background:#c9a84cbb; border-radius:2px;"></div>
+        <div style="height:88px; width:20px; background:#c9a84c; border-radius:2px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span>⭐</span> 4.9/5 average rating</div>
+  <div class="trust-item"><span>📦</span> Instant digital download</div>
+  <div class="trust-item"><span>🔒</span> Secure checkout</div>
+  <div class="trust-item"><span>💸</span> 30-day money back guarantee</div>
+  <div class="trust-item"><span>🌍</span> Customers in 14 countries</div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-label">Our products</div>
+  <h2 class="section-title">Everything you need to master your money</h2>
+  <p class="section-sub">Each template is ready to use immediately. Download, open, and start tracking — no setup needed.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-cover c1">📅</div>
+      <div class="product-body">
+        <h3>Monthly budget planner</h3>
+        <p>The 50/30/20 system made simple. Track every dollar, find hidden spending, and actually stick to your budget.</p>
+        <div class="product-footer">
+          <div class="product-price">$12</div>
+          <button class="buy-btn">Buy now</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-cover c2">❄️</div>
+      <div class="product-body">
+        <h3>Debt snowball tracker</h3>
+        <p>See exactly when you'll be debt-free. Automatically calculates your payoff date as you make payments.</p>
+        <div class="product-footer">
+          <div class="product-price">$14</div>
+          <button class="buy-btn">Buy now</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-cover c3">🏦</div>
+      <div class="product-body">
+        <h3>52-week savings challenge</h3>
+        <p>Save $1,378 in one year, one week at a time. Printable and digital versions both included.</p>
+        <div class="product-footer">
+          <div class="product-price">$9</div>
+          <button class="buy-btn">Buy now</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-cover c4">🚀</div>
+      <div class="product-body">
+        <h3>Side hustle income guide</h3>
+        <p>37 proven ways to earn an extra $500–$2,000/month. Includes income tracker and goal planner.</p>
+        <div class="product-footer">
+          <div class="product-price">$17</div>
+          <button class="buy-btn">Buy now</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-cover c5">📈</div>
+      <div class="product-body">
+        <h3>Net worth tracker</h3>
+        <p>See your full financial picture in one place. Assets, liabilities, monthly progress — all automated.</p>
+        <div class="product-footer">
+          <div class="product-price">$11</div>
+          <button class="buy-btn">Buy now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLE -->
+<section id="bundle" style="padding-top: 0;">
+  <div class="bundle-section">
+    <div>
+      <div style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; font-weight:500;">Best value</div>
+      <h2>The complete <em>Money Mastery</em> bundle</h2>
+      <p>Get all 5 products together and save 40%. Everything you need to budget, save, eliminate debt, and grow your wealth — in one download.</p>
+      <div class="bundle-includes">
+        <div class="bundle-item">Monthly budget planner ($12 value)</div>
+        <div class="bundle-item">Debt snowball tracker ($14 value)</div>
+        <div class="bundle-item">52-week savings challenge ($9 value)</div>
+        <div class="bundle-item">Side hustle income guide ($17 value)</div>
+        <div class="bundle-item">Net worth tracker ($11 value)</div>
+      </div>
+    </div>
+    <div class="bundle-price-block">
+      <div class="bundle-was">Worth $63</div>
+      <div class="bundle-now">$47</div>
+      <div class="bundle-save">You save $16 — 40% off</div>
+      <button class="btn-gold">Get the bundle →</button>
+      <div style="font-size:0.75rem; color:#555; margin-top:0.75rem;">Instant download · 30-day guarantee</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">How it works</div>
+  <h2 class="section-title">Up and running in 3 minutes</h2>
+  <p class="section-sub">No complicated setup. No subscriptions. Just download and use.</p>
+  <div class="how-grid">
+    <div class="how-item">
+      <div class="how-num">01</div>
+      <h3>Choose your product</h3>
+      <p>Pick what you need — or save more with the full bundle. Works on Excel, Google Sheets, and PDF viewers.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-num">02</div>
+      <h3>Instant download</h3>
+      <p>After checkout you get a download link immediately. No waiting, no shipping. It's yours forever.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-num">03</div>
+      <h3>Open and use</h3>
+      <p>Everything is pre-built. Just enter your numbers and the templates do the rest automatically.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-num">04</div>
+      <h3>Watch your money grow</h3>
+      <p>With a clear system in place, most customers report saving an extra $300–$800 in their first month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" style="background: var(--cream); border-radius: 16px; max-width: 1200px; margin: 0 auto 2rem; padding: 4rem 3rem;">
+  <div class="section-label">Customer reviews</div>
+  <h2 class="section-title">People who got their money right</h2>
+  <p class="section-sub">Real customers from the US, UK, and Canada sharing their results.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"I paid off $8,000 in credit card debt in 9 months using the debt snowball tracker. I can actually see my progress every week — it keeps me motivated."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#3a7bd5;">JM</div>
+        <div><div class="testi-name">Jessica M.</div><div class="testi-loc">Chicago, USA</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The budget planner changed how I think about money. I found £340 of wasted spending in my first week. Genuinely life-changing for £12."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#c9a84c;">TH</div>
+        <div><div class="testi-name">Tom H.</div><div class="testi-loc">Manchester, UK</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Bought the full bundle and it was the best $47 I ever spent. The side hustle guide alone helped me earn an extra $1,100 last month."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#2e7d32;">SR</div>
+        <div><div class="testi-name">Sarah R.</div><div class="testi-loc">Toronto, Canada</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-label">Free resources</div>
+  <h2 class="section-title">Money tips & guides</h2>
+  <p class="section-sub">Free articles to help you on your financial journey — no purchase needed.</p>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-img b1">💰</div>
+      <div class="blog-body">
+        <div class="blog-tag">Budgeting</div>
+        <h3>The 50/30/20 rule: the only budget you'll ever need</h3>
+        <p>A simple framework used by millions to divide income into needs, wants, and savings.</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img b2">❄️</div>
+      <div class="blog-body">
+        <div class="blog-tag">Debt</div>
+        <h3>Snowball vs avalanche: which debt method saves you more?</h3>
+        <p>We ran the numbers on both methods so you know exactly which one to use for your situation.</p>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img b3">📈</div>
+      <div class="blog-body">
+        <div class="blog-tag">Side income</div>
+        <h3>7 side hustles earning $500+ per month in 2025</h3>
+        <p>No experience needed. These are the highest-ROI ways to earn extra income right now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL SIGNUP -->
+<section style="padding-top: 0;">
+  <div class="email-section">
+    <h2>Get a free budgeting template</h2>
+    <p>Join 8,000+ subscribers and get our starter budget template free — plus weekly money tips.</p>
+    <div class="email-form">
+      <input type="email" placeholder="Your email address">
+      <button>Get it free</button>
+    </div>
+    <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem;">No spam. Unsubscribe any time.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Wealth<span>Ready</span></div>
+      <p class="footer-desc">Beautifully designed personal finance templates for people serious about building wealth. Trusted by customers across the USA, UK, Canada, and Europe.</p>
+      <div class="social-bar">
+        <a href="#" class="social-pill">Pinterest</a>
+        <a href="#" class="social-pill">TikTok</a>
+        <a href="#" class="social-pill">Instagram</a>
+        <a href="#" class="social-pill">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#">Budget planner</a>
+      <a href="#">Debt tracker</a>
+      <a href="#">Savings challenge</a>
+      <a href="#">Side hustle guide</a>
+      <a href="#">Net worth tracker</a>
+      <a href="#">Full bundle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Reviews</a>
+      <a href="#">Contact</a>
+      <a href="#">Refund policy</a>
+      <a href="#">Privacy policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 WealthReady. All rights reserved.</span>
+    <span>Made with care for people who want better with money.</span>
+  </div>
+</footer>
+
+</body>
+</html>
